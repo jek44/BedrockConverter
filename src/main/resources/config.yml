@@ -1,0 +1,44 @@
+# BedrockConverter: config (Tagalog)
+# Ang mga pangalan ng key (autoConvert, namespace, atbp.) ay huwag baguhin, ang mga value lang.
+
+# Kusang magko-convert kapag nag-generate ulit ng resource pack ang Nexo/Oraxen/ItemsAdder.
+# false = ang /bconvert convert lang ang magko-convert.
+autoConvert: true
+
+# Ilang segundo maghihintay pagkatapos mag-start ang server bago ang unang check
+# (para matapos muna mag-load ang Nexo/Oraxen/ItemsAdder).
+startupDelaySeconds: 20
+
+# Gaano kadalas (segundo) titingnan kung nagbago ang mga pack.
+# Kailangang pareho ang itsura ng pack sa dalawang check na magkasunod bago i-convert,
+# para hindi ma-convert ang pack na sinusulat pa lang.
+watchIntervalSeconds: 15
+
+# Pangalan ng Bedrock resource pack, at ang namespace ng mga Bedrock item id.
+# Halimbawa: ang item na "ruby" mula sa Nexo ay magiging "bc:nexo_ruby".
+# Babala: kapag pinalitan ang namespace, magbabago ang id ng LAHAT ng item.
+packName: "BedrockConverter"
+namespace: "bc"
+
+# Saan isinusulat ng bawat plugin ang Java pack nito, kaugnay ng plugins folder.
+# Baguhin kung iba ang setup mo. Lalo na ang ItemsAdder, na puwedeng i-set sa ibang lugar.
+sources:
+  nexo:
+    enabled: true
+    pack: "Nexo/pack/pack.zip"
+  oraxen:
+    enabled: true
+    pack: "Oraxen/pack/pack.zip"
+  itemsadder:
+    enabled: true
+    pack: "ItemsAdder/output/generated.zip"
+
+# Awtomatikong kokopyahin ang resulta papunta sa Geyser para hindi mano-mano.
+# Binabasa lang ni Geyser ang mappings at packs pag-start, kaya mag-restart ng server
+# pagkatapos ng bagong conversion.
+# Kung nasa proxy (Velocity/BungeeCord) o standalone ang Geyser: gawing false ang deploy
+# at kopyahin mo mismo ang mga file mula sa plugins/BedrockConverter/output/<source>/
+# (may awtomatikong sync na nasa roadmap).
+geyser:
+  deploy: true
+  folder: "Geyser-Spigot"

@@ -1,0 +1,32 @@
+name: BedrockConverter
+version: '0.1.0'
+main: dev.bedrockconverter.BedrockConverterPlugin
+api-version: '1.21'
+load: POSTWORLD
+folia-supported: true
+description: Converts Nexo, Oraxen and ItemsAdder custom items into Geyser mappings and a Bedrock resource pack.
+
+# join-classpath lets us reach each plugin's API classes (we call them through reflection).
+# None of them is required: BedrockConverter only converts the ones that are installed.
+dependencies:
+  server:
+    Nexo:
+      load: BEFORE
+      required: false
+      join-classpath: true
+    Oraxen:
+      load: BEFORE
+      required: false
+      join-classpath: true
+    ItemsAdder:
+      load: BEFORE
+      required: false
+      join-classpath: true
+    Geyser-Spigot:
+      load: BEFORE
+      required: false
+      join-classpath: false
+    floodgate:
+      load: BEFORE
+      required: false
+      join-classpath: false
